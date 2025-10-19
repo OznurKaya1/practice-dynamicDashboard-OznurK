@@ -13,12 +13,16 @@ export default function DynamicDashboard() {
         { taskName: "Studying", status: "Completed" },
         { taskName: "Doing Laundry", status: "Not Completed" }
     ]
+    const completedTask = tasks.filter(task =>task.status === "Completed").length;
+    const notCompleted = tasks.filter(task =>task.status !== "Completed").length;
     return (
         <div>
             <CurrentDate></CurrentDate>
             <DynamicGreeting userName={ userName}/>
             <ConditionalContent isPremium = {isPremium}/>
             <TaskList tasks={tasks}/>
+            <p>Completed tasks: {completedTask} </p>
+            <p>Incompleted tasks {notCompleted}</p>
         </div>
     )
 }
